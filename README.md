@@ -16,6 +16,7 @@ Demonstrate the whole proposal end to end: a real checkout where an agent presen
 - Facet (`issuer.facet.llc`), agent identity, ES256 / compact JWS
 - Fidacy (`com.fidacy.trust_verdict`), transaction risk, EdDSA / JCS-canonical
 - Fidacy (`com.fidacy.decision_provenance`), decision provenance, EdDSA / JCS-canonical
+- Fidem (`com.fidemcheck.merchant_identity`), merchant identity, EdDSA / JCS-canonical
 
 ## Spec
 
@@ -30,6 +31,9 @@ Demonstrate the whole proposal end to end: a real checkout where an agent presen
 - [`spec/claim-types/decision-provenance.md`](spec/claim-types/decision-provenance.md),
   the decision-provenance profile (`com.fidacy.decision_provenance`), keyed to the
   vectors in `fidacy-provenance/`.
+- [`spec/claim-types/merchant-identity.md`](spec/claim-types/merchant-identity.md),
+  the merchant-identity profile (`com.fidemcheck.merchant_identity`), keyed to the
+  vectors in `fidem-merchant-identity/`.
 - [`spec/policy-and-model-versioning.md`](spec/policy-and-model-versioning.md), what
   `policy_version` and `model_version` are for, and why a claim type that carries
   a judgement rather than a fact has to sign them.

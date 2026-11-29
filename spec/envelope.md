@@ -209,6 +209,7 @@ hollow on the economics. This is the
 | `com.fidacy.trust_verdict` | risk | session | EdDSA (Ed25519) | `application/vc+jws` | [claim-types/risk.md](claim-types/risk.md) |
 | `com.fidacy.decision_provenance` | decision-provenance | record | EdDSA (Ed25519) | `fidacy-artifact-receipt+jws` | [claim-types/decision-provenance.md](claim-types/decision-provenance.md) |
 | `com.algovoi.decision_provenance` | decision-provenance | session | ML-DSA-65 (RFC 9964) | `application/vc+jws` | [claim-types/decision-provenance-algovoi.md](claim-types/decision-provenance-algovoi.md) |
+| `com.fidemcheck.merchant_identity` | merchant-identity | domain | EdDSA (Ed25519) | `application/fidem-merchant-identity+jwt` | [claim-types/merchant-identity.md](claim-types/merchant-identity.md) |
 
 Four signals verify under the envelope today, across three independent issuers and
 three signature algorithms, which is past the bar for graduating the envelope from
