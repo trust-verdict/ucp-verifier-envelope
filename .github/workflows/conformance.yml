@@ -133,8 +133,9 @@ jobs:
 
   # ---------------------------------------------------------------------
   # Fidem merchant identity. Same rule as every profile: the verifier runs
-  # over the committed bytes and regenerates nothing. No dependencies, no
-  # network.
+  # over the committed bytes and regenerates nothing. npm test has no
+  # dependencies and no network; the cross-check step installs
+  # `cryptography` from PyPI, then reads only committed files.
   # ---------------------------------------------------------------------
   fidem-merchant-identity:
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
@@ -145,7 +146,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '20'
-      - name: unit tests + committed-vector gate (22/22 or red)
+      - name: unit tests + committed-vector gate (34/34 or red)
         working-directory: fidem-merchant-identity
         run: npm test
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5

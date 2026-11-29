@@ -211,11 +211,11 @@ hollow on the economics. This is the
 | `com.algovoi.decision_provenance` | decision-provenance | session | ML-DSA-65 (RFC 9964) | `application/vc+jws` | [claim-types/decision-provenance-algovoi.md](claim-types/decision-provenance-algovoi.md) |
 | `com.fidemcheck.merchant_identity` | merchant-identity | domain | EdDSA (Ed25519) | `application/fidem-merchant-identity+jwt` | [claim-types/merchant-identity.md](claim-types/merchant-identity.md) |
 
-Four signals verify under the envelope today, across three independent issuers and
+Five signals verify under the envelope today, across four independent issuers and
 three signature algorithms, which is past the bar for graduating the envelope from
 vendor-namespaced to a core, neutrally-owned spec.
 
-Two of those four share the `decision-provenance` claim type without being the same
+Two of those five share the `decision-provenance` claim type without being the same
 thing, and the registry is keyed on the signal rather than the claim type precisely
 so it can say so. Fidacy's is record-scoped: an after-the-fact receipt that a
 decision existed with exactly this content, opened years later by a stranger to the
