@@ -191,7 +191,7 @@ at an instant inside its own validity window.
 
 ```bash
 cd fidem-merchant-identity
-npm test                              # 14 unit tests, then verify.mjs over the committed vectors (34 assertions)
+npm test                              # 19 unit tests, then verify.mjs over the committed vectors (34 assertions)
 python cross-check/verify_python.py   # independent signature + JCS check (payload and header) with Python cryptography
 ```
 

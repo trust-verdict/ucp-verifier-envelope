@@ -99,3 +99,38 @@ test("register_matched after 2027-01-01 still verifies: the transition binds the
   assert.equal(code(() => verifyAuthenticity(sign({ ...c, iat: later, nbf: later, exp: later + 3600 }), { jwks, now: later + 60 })), "valid");
   assert.equal(consumerOutcome({ ...c }, { requireRepresentation: true }), "escalate");
 });
+
+// Before these cases, removing any of these guards left `npm test` green, because no other input told the two
+// verifiers apart (review on PR #23, 29 Nov 2026). Each case now fails if its guard is removed.
+const withKey = (o) => ({ keys: [{ ...jwks.keys[0], ...o }] });
+
+test("the pinned key must be OKP Ed25519: kty and crv are checked", () => {
+  for (const o of [{ kty: "EC" }, { crv: "X25519" }, { crv: "Ed448" }]) {
+    assert.equal(code(() => verifyAuthenticity(sign(claims()), { jwks: withKey(o), now: NOW })), "unknown_kid");
+  }
+});
+
+test("the pinned key must be a signing key: use and alg are checked when present", () => {
+  for (const o of [{ use: "enc" }, { alg: "RS256" }]) {
+    assert.equal(code(() => verifyAuthenticity(sign(claims()), { jwks: withKey(o), now: NOW })), "unknown_kid");
+  }
+});
+
+test("nbf later than iat is rejected even when the claim is already valid at now", () => {
+  assert.equal(code(() => verifyAuthenticity(sign(claims({ iat: NOW - 120, nbf: NOW - 60 })), { jwks, now: NOW })), "invalid_claims");
+});
+
+test("exp must be after iat", () => {
+  assert.equal(code(() => checkClaims(claims({ exp: NOW - 60 }))), "invalid_claims");
+  assert.equal(code(() => checkClaims(claims({ exp: NOW - 61 }))), "invalid_claims");
+});
+
+test("representation_proven must match assurance, in both directions", () => {
+  assert.equal(code(() => checkClaims(claims({ representation_proven: true }))), "invalid_claims");
+  const rep = { decision: "verified", identity_verified: true, assurance: "representation_proven", representation_proven: false,
+    entity: { kind: "company", name: "Shop, S.L.", country: "ES", identifier: { scheme: "ES-CIF", value: "B00000000" }, register: "VIES" },
+    evidence: { domain_control: { method: "dns-txt", checked_at: t }, register_match: { method: "register-lookup", source: "VIES", checked_at: t },
+                representation: { method: "qualified-signature", checked_at: t } } };
+  assert.equal(code(() => checkClaims(claims(rep))), "invalid_claims");
+  assert.equal(code(() => checkClaims(claims({ ...rep, representation_proven: true }))), "valid");
+});
